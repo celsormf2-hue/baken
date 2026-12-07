@@ -21,6 +21,7 @@
 
 ## Artigos técnicos (Blog)
 
+- [Sistema PEX na Hidráulica Predial: Tubulação Flexível, Manifolds e Zero Conexões na Alvenaria](https://www.baken.com.br/blog/sistema-pex-hidraulica-predial): Distribuição ponto a ponto com polietileno reticulado (PEX), manifolds centrais, tubo camisa e conformidade com ABNT NBR 5626 e NBR 15939.
 - [Baken Construtora é Patrocinadora Oficial do Instal Show 2027](https://www.baken.com.br/blog/instal-show-2027): Participação oficial da Baken na 4ª edição do Instal Show (feira de negócios e congresso técnico de instalações prediais), dias 16 e 17 de junho de 2027 na Arca, em São Paulo (SP). Site oficial do evento: https://instalshow.com.br.
 - [Kits Hidráulicos e de Incêndio Baken: Produtividade e Industrialização em Obras](https://www.baken.com.br/blog/kits-instalacao-hidraulica-incendio): Montagem industrializada, testes de estanqueidade e redução de prazos na construção civil.
 - [Sistema Redux: O Fim dos Ruídos de Esgoto em Edifícios Residenciais](https://www.baken.com.br/blog/sistema-redux-esgoto-silencioso): Tubulação multicamada com reforço mineral, abraçadeiras acústicas e conformidade com a ABNT NBR 15575.

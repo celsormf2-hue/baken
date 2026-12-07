@@ -127,6 +127,7 @@ test('sitemap.xml, robots.txt e llms.txt seguem URLs canônicas e regras de inde
     'https://www.baken.com.br/sobre',
     'https://www.baken.com.br/blog',
     'https://www.baken.com.br/contato',
+    'https://www.baken.com.br/blog/sistema-pex-hidraulica-predial',
     'https://www.baken.com.br/blog/instal-show-2027',
     'https://www.baken.com.br/blog/kits-instalacao-hidraulica-incendio',
     'https://www.baken.com.br/blog/sistema-redux-esgoto-silencioso',
@@ -184,6 +185,7 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
     ['blog/instalacoes-eletricas-edificios-alto-padrao.html', 'https://www.baken.com.br/blog/instalacoes-eletricas-edificios-alto-padrao'],
     ['blog/antes-de-fechar-as-paredes.html', 'https://www.baken.com.br/blog/antes-de-fechar-as-paredes'],
     ['blog/instal-show-2027.html', 'https://www.baken.com.br/blog/instal-show-2027'],
+    ['blog/sistema-pex-hidraulica-predial.html', 'https://www.baken.com.br/blog/sistema-pex-hidraulica-predial'],
   ];
 
   for (const [file, canonicalUrl] of canonicalPages) {
@@ -196,7 +198,7 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
   }
 
   const blogFiles = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html'));
-  assert.equal(blogFiles.length, 6);
+  assert.equal(blogFiles.length, 7);
   for (const file of blogFiles) {
     const html = read(`blog/${file}`);
     const blocks = extractJsonLdBlocks(html);
@@ -215,6 +217,12 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
       assert.equal(html.includes('—'), false, 'blog/instal-show-2027.html não deve conter em dash');
       for (const emoji of ['🚀', '✨', '💡', '🔥']) {
         assert.equal(html.includes(emoji), false, `Emoji proibido em blog/instal-show-2027.html: ${emoji}`);
+      }
+    }
+    if (file === 'sistema-pex-hidraulica-predial.html') {
+      assert.equal(html.includes('—'), false, 'blog/sistema-pex-hidraulica-predial.html não deve conter em dash');
+      for (const emoji of ['🚀', '✨', '💡', '🔥']) {
+        assert.equal(html.includes(emoji), false, `Emoji proibido em blog/sistema-pex-hidraulica-predial.html: ${emoji}`);
       }
     }
   }
@@ -271,6 +279,15 @@ test('Integração HTTP local com router.php serve /sitemap.xml, /robots.txt, /l
   assert.equal(eventPostRes.status, 200);
   assert.match(eventPostRes.headers['content-type'], /text\/html/);
   assert.ok(eventPostRes.body.includes('Patrocinadora Oficial do Instal Show 2027'));
+
+  const pexPostRes = await request(port, '/blog/sistema-pex-hidraulica-predial');
+  assert.equal(pexPostRes.status, 200);
+  assert.match(pexPostRes.headers['content-type'], /text\/html/);
+  assert.ok(pexPostRes.body.includes('Sistema PEX na Hidráulica Predial'));
+
+  const pexImgRes = await request(port, '/img/blog/sistema-pex-hidraulica-predial.webp');
+  assert.equal(pexImgRes.status, 200);
+  assert.equal(pexImgRes.headers['content-type'], 'image/webp');
 });
 
 test('Faixa Instal Show 2027 na home está entre Hero e Sobre sem em dash ou emojis', () => {
