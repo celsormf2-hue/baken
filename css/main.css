@@ -1502,3 +1502,19 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-float { animation: none; }
 }
+
+.article-content p,
+.article-content li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.article-content .compare-table th,
+.article-content .compare-table td,
+.article-content .event-facts-box,
+.article-content .event-facts-box p {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}

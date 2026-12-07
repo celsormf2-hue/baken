@@ -166,6 +166,7 @@ test('sitemap.xml, robots.txt e llms.txt seguem URLs canônicas e regras de inde
 test('css/main.css remove @import de fontes e todas as páginas públicas possuem canonical e schema válido', () => {
   const mainCss = read('css/main.css');
   assert.equal(mainCss.includes('fonts.googleapis.com'), false, 'css/main.css não deve ter @import duplicado do Google Fonts');
+  assert.match(mainCss, /\.article-content p,\s*\.article-content li\s*\{[^}]*text-align:\s*justify;/, 'css/main.css deve justificar .article-content p e li');
 
   for (const fontPage of ['politica-privacidade.html', 'lib/layout.php']) {
     const content = read(fontPage);
@@ -203,6 +204,8 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
   assert.equal(blogFiles.length, 8);
   for (const file of blogFiles) {
     const html = read(`blog/${file}`);
+    assert.ok(html.includes('/css/main.css'), `Referência a /css/main.css ausente em blog/${file}`);
+    assert.ok(html.includes('class="article-content"'), `Classe article-content ausente em blog/${file}`);
     const blocks = extractJsonLdBlocks(html);
     assert.equal(blocks.length, 1, `Esperado 1 bloco JSON-LD em blog/${file}`);
     const graph = blocks[0]['@graph'];
