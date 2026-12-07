@@ -1503,13 +1503,13 @@ h1, h2, h3, h4, h5, h6 {
   .whatsapp-float { animation: none; }
 }
 
-.article-content p,
-.article-content li {
+.article-content p {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
 }
 
+.article-content li,
 .article-content .compare-table th,
 .article-content .compare-table td,
 .article-content .event-facts-box,

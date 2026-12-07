@@ -166,7 +166,8 @@ test('sitemap.xml, robots.txt e llms.txt seguem URLs canônicas e regras de inde
 test('css/main.css remove @import de fontes e todas as páginas públicas possuem canonical e schema válido', () => {
   const mainCss = read('css/main.css');
   assert.equal(mainCss.includes('fonts.googleapis.com'), false, 'css/main.css não deve ter @import duplicado do Google Fonts');
-  assert.match(mainCss, /\.article-content p,\s*\.article-content li\s*\{[^}]*text-align:\s*justify;/, 'css/main.css deve justificar .article-content p e li');
+  assert.match(mainCss, /\.article-content p\s*\{[^}]*text-align:\s*justify;/, 'css/main.css deve justificar .article-content p');
+  assert.match(mainCss, /\.article-content li,[\s\S]*?text-align:\s*left;/, 'css/main.css deve manter .article-content li alinhado à esquerda');
 
   for (const fontPage of ['politica-privacidade.html', 'lib/layout.php']) {
     const content = read(fontPage);
