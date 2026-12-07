@@ -128,6 +128,7 @@ test('sitemap.xml, robots.txt e llms.txt seguem URLs canônicas e regras de inde
     'https://www.baken.com.br/blog',
     'https://www.baken.com.br/contato',
     'https://www.baken.com.br/blog/sistema-pex-hidraulica-predial',
+    'https://www.baken.com.br/blog/combate-incendio-pressurizacao-escadas-alarme-cbmgo',
     'https://www.baken.com.br/blog/instal-show-2027',
     'https://www.baken.com.br/blog/kits-instalacao-hidraulica-incendio',
     'https://www.baken.com.br/blog/sistema-redux-esgoto-silencioso',
@@ -186,6 +187,7 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
     ['blog/antes-de-fechar-as-paredes.html', 'https://www.baken.com.br/blog/antes-de-fechar-as-paredes'],
     ['blog/instal-show-2027.html', 'https://www.baken.com.br/blog/instal-show-2027'],
     ['blog/sistema-pex-hidraulica-predial.html', 'https://www.baken.com.br/blog/sistema-pex-hidraulica-predial'],
+    ['blog/combate-incendio-pressurizacao-escadas-alarme-cbmgo.html', 'https://www.baken.com.br/blog/combate-incendio-pressurizacao-escadas-alarme-cbmgo'],
   ];
 
   for (const [file, canonicalUrl] of canonicalPages) {
@@ -198,7 +200,7 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
   }
 
   const blogFiles = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html'));
-  assert.equal(blogFiles.length, 7);
+  assert.equal(blogFiles.length, 8);
   for (const file of blogFiles) {
     const html = read(`blog/${file}`);
     const blocks = extractJsonLdBlocks(html);
