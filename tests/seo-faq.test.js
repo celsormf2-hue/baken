@@ -216,7 +216,9 @@ test('css/main.css remove @import de fontes e todas as páginas públicas possue
       const eventNode = graph.find((n) => n['@type'] === 'Event');
       assert.ok(eventNode, 'Schema Event ausente em blog/instal-show-2027.html');
       assert.equal(eventNode.url, 'https://instalshow.com.br');
-      assert.ok(eventNode.location.address.streetAddress.includes('Av. Manuel Bandeira, 360'));
+      assert.equal(eventNode.startDate, '2027-04-15');
+      assert.equal(eventNode.location.address.addressLocality, 'Goiânia');
+      assert.equal(eventNode.location.address.addressRegion, 'GO');
       assert.ok(html.includes('href="https://instalshow.com.br"'));
       assert.ok(html.includes('rel="noopener noreferrer"'));
       assert.ok(html.includes('solicitar uma reunião com nossa equipe.'));
@@ -284,7 +286,7 @@ test('Integração HTTP local com router.php serve /sitemap.xml, /robots.txt, /l
   const eventPostRes = await request(port, '/blog/instal-show-2027');
   assert.equal(eventPostRes.status, 200);
   assert.match(eventPostRes.headers['content-type'], /text\/html/);
-  assert.ok(eventPostRes.body.includes('Patrocinadora Oficial do Instal Show 2027'));
+  assert.ok(eventPostRes.body.includes('Patrocinadora Oficial do Instal Show Goiânia 2027'));
 
   const pexPostRes = await request(port, '/blog/sistema-pex-hidraulica-predial');
   assert.equal(pexPostRes.status, 200);
@@ -315,10 +317,10 @@ test('Faixa Instal Show 2027 na home está entre Hero e Sobre sem em dash ou emo
   assert.ok(stripHtml.includes('/img/instal-show-logo.webp'));
   assert.ok(stripHtml.includes('event-banner__sponsor-badge'));
   assert.ok(stripHtml.includes('Patrocinadora Oficial'));
-  assert.ok(stripHtml.includes('Instal Show 2027'));
+  assert.ok(stripHtml.includes('Instal Show Goiânia 2027'));
   assert.ok(stripHtml.includes('Em 2027, o setor volta a se encontrar.'));
-  assert.ok(stripHtml.includes('16 e 17 de junho de 2027'));
-  assert.ok(stripHtml.includes('Arca, São Paulo (SP)'));
+  assert.ok(stripHtml.includes('15 de abril de 2027'));
+  assert.ok(stripHtml.includes('Goiânia (GO)'));
   assert.ok(stripHtml.includes('href="/blog/instal-show-2027"'));
 });
 
